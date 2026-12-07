@@ -1,55 +1,20 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
-import { CommandPalette } from "@/components/CommandPalette";
-import {
-  CustomCursor,
-  CustomCursorBodyClass,
-} from "@/components/CustomCursor";
-import { ContactTransmission } from "@/components/ContactTransmission";
-import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
+import { ContactSection } from "@/components/ContactSection";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
-import { SleepEasterEgg } from "@/components/SleepEasterEgg";
-import { ScrollProgressProvider } from "@/context/ScrollProgressContext";
-import { SoundProvider } from "@/context/SoundContext";
-import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
+import { SectionHeader } from "@/components/SectionHeader";
+import { projects } from "@/data/projects";
 
 export default function ProjectsPage() {
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [sleepOpen, setSleepOpen] = useState(false);
-
-  useKeyboardShortcuts({
-    onCommandPalette: () => setPaletteOpen(true),
-    onSleepSequence: () => setSleepOpen(true),
-  });
-
   return (
-    <SoundProvider>
-      <ScrollProgressProvider>
-        <CustomCursorBodyClass active />
-        <CustomCursor />
-        <Navbar />
-        <main className="relative z-10 pt-[66px] sm:pt-[70px]">
-          <div className="border-b border-white/10 px-4 py-5 sm:px-6 md:px-10 md:py-6">
-            <Link
-              href="/"
-              className="focus-orbit font-mono text-xs font-semibold uppercase tracking-widest text-muted transition hover:text-accent-cyan"
-            >
-              ← Back to home
-            </Link>
-          </div>
-          <ProjectsShowcase />
-          <ContactTransmission />
-        </main>
-        <Footer />
-        <CommandPalette
-          open={paletteOpen}
-          onClose={() => setPaletteOpen(false)}
+    <>
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-14 md:px-8 md:pt-20">
+        <SectionHeader
+          as="h1"
+          title="Websites"
+          intro={`${projects.length} live sites, built with React and Node, Shopify, and WordPress. Each one opens in a new tab.`}
         />
-        <SleepEasterEgg open={sleepOpen} onClose={() => setSleepOpen(false)} />
-      </ScrollProgressProvider>
-    </SoundProvider>
+        <ProjectsShowcase />
+      </div>
+      <ContactSection />
+    </>
   );
 }

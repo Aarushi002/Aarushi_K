@@ -10,6 +10,7 @@ export interface Project {
   description: string;
   tags: string[];
   href: string;
+  featured?: boolean;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -21,10 +22,11 @@ export const projectCategories: ProjectCategory[] = [
 export const projects: Project[] = [
   {
     id: "offshore-company-reg",
+    featured: true,
     title: "Offshore Company Reg",
     category: "MERN Stack",
     description:
-      "Offshore company formation, registration, and banking flows with a guided client experience.",
+      "Site and client flows for setting up an offshore company: registration, banking and the forms that go with them.",
     tags: ["MERN", "Forms", "Dashboard"],
     href: "https://www.offshorecompanyreg.com/",
   },
@@ -33,7 +35,7 @@ export const projects: Project[] = [
     title: "pHact | ProCaps Labs",
     category: "MERN Stack",
     description:
-      "Soap-free natural skin pH cleansing bar — dermatologist tested, story-led product experience.",
+      "Product site for a soap-free skin cleansing bar from ProCaps Labs.",
     tags: ["React", "E-commerce", "Brand"],
     href: "https://phact.procapslabs.com/",
   },
@@ -42,7 +44,7 @@ export const projects: Project[] = [
     title: "Love Cuba",
     category: "MERN Stack",
     description:
-      "Travel and holiday storytelling with immersive visuals and itinerary highlights.",
+      "Travel site for Cuba holidays, with photo-led pages and sample itineraries.",
     tags: ["Travel", "Content", "UI"],
     href: "https://share.google/mQrUBNa9fktu82zax",
   },
@@ -51,16 +53,17 @@ export const projects: Project[] = [
     title: "Talent by Design",
     category: "MERN Stack",
     description:
-      "Organizational change and POD-360 narrative for leadership and transformation programs.",
+      "Site for a change-management consultancy and its POD-360 programme.",
     tags: ["Consulting", "MERN", "CMS"],
     href: "https://talent-by-design.vercel.app/",
   },
   {
     id: "gammaflow-capital",
+    featured: true,
     title: "GammaFlow Capital",
     category: "MERN Stack",
     description:
-      "Finance and capital positioning with trust-first layouts and data clarity.",
+      "Website for an investment firm, laid out so the numbers are easy to read.",
     tags: ["Finance", "Dashboard", "APIs"],
     href: "https://www.gammaflowcapital.com/",
   },
@@ -69,7 +72,7 @@ export const projects: Project[] = [
     title: "Cafeholic",
     category: "MERN Stack",
     description:
-      "College cafeteria menu and ordering — fast paths for hungry students.",
+      "Menu and ordering app for a college cafeteria.",
     tags: ["Ordering", "MERN", "UX"],
     href: "https://cafe-holic-alpha.vercel.app/",
   },
@@ -78,16 +81,17 @@ export const projects: Project[] = [
     title: "SkillSwap Hub",
     category: "MERN Stack",
     description:
-      "Skill exchange platform connecting learners and mentors with frictionless profiles.",
+      "Platform where people swap skills: learners find mentors and set up profiles.",
     tags: ["Community", "Auth", "MongoDB"],
     href: "https://skill-swap-frontend-gray.vercel.app/",
   },
   {
     id: "pure-femm",
+    featured: true,
     title: "Pure Femm",
     category: "Shopify",
     description:
-      "Custom Shopify storefront with editorial product storytelling.",
+      "Custom Shopify store where each product page tells part of the brand story.",
     tags: ["Shopify", "Liquid", "Brand"],
     href: "https://purefemm.com/",
   },
@@ -96,7 +100,7 @@ export const projects: Project[] = [
     title: "Deluxy",
     category: "Shopify",
     description:
-      "Modern Shopify e-commerce with premium visuals and conversion-focused UX.",
+      "Shopify store for an Italian e-commerce brand, built to keep checkout simple.",
     tags: ["Shopify", "UI", "Performance"],
     href: "https://deluxy.it/",
   },
@@ -105,7 +109,7 @@ export const projects: Project[] = [
     title: "Gomi Design",
     category: "Shopify",
     description:
-      "Product-focused Shopify experience with gallery-led merchandising.",
+      "Shopify store for a product design studio, built around big product galleries.",
     tags: ["Shopify", "Product", "Motion"],
     href: "https://gomi.design/",
   },
@@ -114,7 +118,7 @@ export const projects: Project[] = [
     title: "Lighting N Beyond",
     category: "Shopify",
     description:
-      "Lighting and home-decor Shopify store with category clarity and rich imagery.",
+      "Shopify store for lighting and home decor, with clear categories.",
     tags: ["Shopify", "Catalog", "SEO"],
     href: "https://lightingnbeyond.com/",
   },
@@ -123,7 +127,7 @@ export const projects: Project[] = [
     title: "GearHub EU",
     category: "Shopify",
     description:
-      "European-facing Shopify shop with localization and shipping clarity.",
+      "Shopify store selling across Europe, with localised content and shipping info.",
     tags: ["Shopify", "EU", "Checkout"],
     href: "https://www.gearhub.eu/en-nl",
   },
@@ -132,7 +136,7 @@ export const projects: Project[] = [
     title: "Trafficwerk",
     category: "WordPress & WooCommerce",
     description:
-      "Performance marketing WordPress site with bold landing narratives.",
+      "WordPress site for a German performance marketing agency.",
     tags: ["WordPress", "Marketing", "Speed"],
     href: "https://temp.trafficwerk.de/",
   },
@@ -141,16 +145,17 @@ export const projects: Project[] = [
     title: "The Influential Consultant",
     category: "WordPress & WooCommerce",
     description:
-      "Consulting and coaching WordPress presence with authority-led copy.",
+      "WordPress site for a consulting and coaching business.",
     tags: ["WordPress", "Coaching", "CMS"],
     href: "https://theinfluentialconsultant.co.uk/",
   },
   {
     id: "vivekananda-hospital",
+    featured: true,
     title: "Vivekananda Hospital",
     category: "WordPress & WooCommerce",
     description:
-      "Hospital services WordPress site — clear departments and patient paths.",
+      "WordPress site for a hospital: departments, doctors and how to book.",
     tags: ["Healthcare", "WordPress", "Accessibility"],
     href: "https://vivekanandahospital.in/",
   },
@@ -159,7 +164,7 @@ export const projects: Project[] = [
     title: "Honeycroft",
     category: "WordPress & WooCommerce",
     description:
-      "Care and community services site with warm, trustworthy tone.",
+      "WordPress site for a care and community services provider in Australia.",
     tags: ["Community", "WordPress", "Care"],
     href: "https://honeycroft.com.au/",
   },
@@ -168,7 +173,7 @@ export const projects: Project[] = [
     title: "Lyka Furniture",
     category: "WordPress & WooCommerce",
     description:
-      "WooCommerce furniture catalog with dimensional specs and room inspiration.",
+      "WooCommerce furniture shop with product sizes and room photos.",
     tags: ["WooCommerce", "Catalog", "Interior"],
     href: "https://lykafurniture.com/",
   },
@@ -177,7 +182,7 @@ export const projects: Project[] = [
     title: "Zendra HR",
     category: "WordPress & WooCommerce",
     description:
-      "HR and people solutions site with service tiers and lead capture.",
+      "WordPress site for an HR services firm, with service tiers and an enquiry form.",
     tags: ["WordPress", "HR", "Lead Gen"],
     href: "https://zendrahr.com.au/",
   },
@@ -186,7 +191,7 @@ export const projects: Project[] = [
     title: "Brockerhoff LLC",
     category: "WordPress & WooCommerce",
     description:
-      "Professional WordPress site with crisp typography and firm credibility.",
+      "WordPress site for a professional services firm.",
     tags: ["WordPress", "Corporate", "Brand"],
     href: "https://brockerhoffllc.com/",
   },
@@ -195,7 +200,7 @@ export const projects: Project[] = [
     title: "Chill Bar Delivery",
     category: "WordPress & WooCommerce",
     description:
-      "WooCommerce ordering for delivery — menu-first flows and upsells.",
+      "WooCommerce ordering site for a food and drinks delivery business.",
     tags: ["WooCommerce", "Food", "Checkout"],
     href: "https://chillbardelivery.com/",
   },

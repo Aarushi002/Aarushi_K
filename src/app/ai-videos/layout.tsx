@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI Videos — My Portfolio",
-  description:
-    "AI-generated promos, reels, and explainer videos produced for clients.",
+  title: "AI videos",
+  description: "Short films, ads, explainers and reels made by Aarushi Krishna with AI video tools.",
 };
 
-export default function AiVideosLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

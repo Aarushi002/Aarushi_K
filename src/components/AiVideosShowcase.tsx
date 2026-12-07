@@ -1,356 +1,202 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Clapperboard, Play } from "lucide-react";
+import { Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   aiVideoCategories,
   aiVideos,
+  videoPoster,
+  videoSrc,
   type AiVideo,
   type AiVideoCategory,
 } from "@/data/aiVideos";
-import { SectionHeader } from "@/components/SectionHeader";
+import { FilterChips } from "@/components/FilterChips";
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useSound } from "@/context/SoundContext";
-
-function hasSource(v: AiVideo) {
-  return Boolean(v.src || v.embedUrl);
-}
-
-function isPortrait(v: AiVideo) {
-  return v.orientation !== "landscape";
-}
-
-function categorySectionId(c: AiVideoCategory) {
-  return `ai-videos-${c.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase()}`;
-}
 
 export function AiVideosShowcase() {
-  const [category, setCategory] = useState<AiVideoCategory | "all">("all");
+  const [category, setCategory] = useState<AiVideoCategory | "All">("All");
   const [active, setActive] = useState<AiVideo | null>(null);
-  const reduced = useReducedMotion();
-  const { playTick } = useSound();
 
-  const visibleCategories = aiVideoCategories.filter(
-    (c) =>
-      (category === "all" || category === c) &&
-      aiVideos.some((v) => v.category === c),
-  );
+  const groups = aiVideoCategories
+    .filter((c) => category === "All" || c === category)
+    .map((c) => ({ name: c, list: aiVideos.filter((v) => v.category === c) }))
+    .filter((g) => g.list.length > 0);
 
   return (
-    <section
-      id="ai-videos"
-      className="relative z-10 scroll-mt-20 px-4 py-24 md:px-10 md:py-32"
-    >
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          kicker="AI Videos"
-          title="AI-crafted videos for clients"
-          description="Promos, reels, and explainers produced with AI video, voice, and avatar tools — tailored to each client's brand."
-        />
+    <>
+      <FilterChips
+        label="Video type"
+        options={["All", ...aiVideoCategories]}
+        value={category}
+        onChange={setCategory}
+      />
 
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Video categories"
-        >
-          {(["all", ...aiVideoCategories] as const).map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="tab"
-              aria-selected={category === c}
-              onClick={() => {
-                playTick();
-                setCategory(c);
-              }}
-              className={cn(
-                "focus-orbit px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition",
-                category === c
-                  ? c === "all"
-                    ? "bg-accent-cyan text-base shadow-[0_0_20px_rgba(34,211,238,0.35)]"
-                    : "bg-accent text-white shadow-[0_0_20px_rgba(124,58,237,0.4)]"
-                  : "border border-white/10 text-muted hover:text-accent-cyan",
-              )}
-            >
-              {c === "all" ? "All" : c}
-            </button>
+      {groups.length === 0 ? (
+        <p className="mt-12 text-soft">No videos here yet.</p>
+      ) : (
+        <div className="mt-12 space-y-16">
+          {groups.map((g) => (
+            <section key={g.name} aria-labelledby={`vid-${slug(g.name)}`}>
+              <h2
+                id={`vid-${slug(g.name)}`}
+                className="mb-6 font-display text-2xl font-extrabold tracking-tight"
+              >
+                {g.name}{" "}
+                <span className="font-sans text-base font-normal text-soft">
+                  ({g.list.length})
+                </span>
+              </h2>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+                {g.list.map((v) => (
+                  <li
+                    key={v.id}
+                    className={cn(v.landscape && "col-span-2")}
+                  >
+                    <VideoCard video={v} onOpen={() => setActive(v)} />
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
+      )}
 
-        {visibleCategories.length === 0 ? (
-          <p className="mt-16 text-center text-sm text-muted">
-            New videos coming soon.
-          </p>
-        ) : (
-          <div className="mt-14 space-y-14 md:space-y-20">
-            {visibleCategories.map((cat) => {
-              const sid = categorySectionId(cat);
-              const list = aiVideos.filter((v) => v.category === cat);
-              return (
-                <section
-                  key={cat}
-                  id={sid}
-                  className="scroll-mt-24 rounded-2xl border border-white/10 bg-base p-6 md:p-8"
-                  aria-labelledby={`heading-${sid}`}
-                >
-                  <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3">
-                    <h3
-                      id={`heading-${sid}`}
-                      className="text-xl font-bold tracking-tight text-foreground md:text-2xl"
-                    >
-                      {cat}
-                    </h3>
-                    <span className="font-mono text-xs text-muted">
-                      {list.length} {list.length === 1 ? "video" : "videos"}
-                    </span>
-                  </div>
-                  <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                    {list.map((v, i) => (
-                      <li
-                        key={v.id}
-                        className={cn(!isPortrait(v) && "col-span-2")}
-                      >
-                        <VideoCard
-                          video={v}
-                          index={i}
-                          reduced={reduced}
-                          onOpen={() => {
-                            playTick();
-                            setActive(v);
-                          }}
-                          onHoverSound={playTick}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <VideoModal
-        video={active}
-        onClose={() => setActive(null)}
-        reduced={reduced}
-      />
-    </section>
+      <VideoDialog video={active} onClose={() => setActive(null)} />
+    </>
   );
 }
 
-function VideoCard({
+export function VideoCard({
   video,
-  index,
-  reduced,
   onOpen,
-  onHoverSound,
 }: {
   video: AiVideo;
-  index: number;
-  reduced: boolean;
   onOpen: () => void;
-  onHoverSound: () => void;
 }) {
-  const previewRef = useRef<HTMLVideoElement>(null);
-  const playable = hasSource(video);
-
   return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{
-        delay: reduced ? 0 : index * 0.06,
-        duration: reduced ? 0 : 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      onMouseEnter={() => {
-        onHoverSound();
-        if (!reduced) void previewRef.current?.play().catch(() => {});
-      }}
-      onMouseLeave={() => {
-        const el = previewRef.current;
-        if (!el) return;
-        el.pause();
-        el.currentTime = 0;
-      }}
-      className="surface-card group flex h-full flex-col border border-white/10 transition-colors hover:border-accent-cyan/50"
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group block w-full text-left"
     >
-      <button
-        type="button"
-        onClick={onOpen}
-        disabled={!playable}
-        aria-label={playable ? `Play ${video.title}` : `${video.title} — video coming soon`}
+      <span
         className={cn(
-          "focus-orbit relative block w-full overflow-hidden bg-base disabled:cursor-default",
-          isPortrait(video) ? "aspect-[9/16]" : "aspect-video",
+          "relative block overflow-hidden rounded-lg bg-tint",
+          video.landscape ? "aspect-video" : "aspect-[9/16]",
         )}
       >
-        {video.src ? (
-          <video
-            ref={previewRef}
-            // #t=0.1 makes Safari render the first frame as a thumbnail.
-            src={video.poster ? video.src : `${video.src}#t=0.1`}
-            poster={video.poster}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
-          />
-        ) : video.poster ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={video.poster}
-            alt=""
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent/25 via-base to-accent-cyan/20">
-            <Clapperboard className="h-10 w-10 text-muted" aria-hidden />
-          </div>
-        )}
-
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
-          {playable ? (
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-[0_0_24px_rgba(124,58,237,0.5)] transition group-hover:scale-110 group-hover:bg-accent-cyan group-hover:text-base">
-              <Play className="ml-0.5 h-6 w-6" fill="currentColor" aria-hidden />
-            </span>
-          ) : (
-            <span className="border border-white/15 bg-base/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-              Coming soon
-            </span>
-          )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={videoPoster(video)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded bg-black/75 px-2 py-1 text-xs font-bold text-white">
+          <Play className="h-3 w-3" fill="currentColor" aria-hidden />
+          {video.duration}
         </span>
-      </button>
-
-      <div className="flex flex-1 flex-col p-4">
-        {video.client ? (
-          <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-            {video.client}
-          </p>
-        ) : null}
-        <h4 className="text-sm font-bold leading-snug text-foreground md:text-base">
-          {video.title}
-        </h4>
-        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
-          {video.description}
-        </p>
-        <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-          {video.tags.map((t) => (
-            <span
-              key={t}
-              className="border border-white/10 bg-base px-2 py-1 font-mono text-[10px] text-sky"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
+      </span>
+      {video.client ? (
+        <span className="mt-3 block text-sm text-soft">{video.client}</span>
+      ) : null}
+      <span
+        className={cn(
+          "block font-bold leading-snug text-ink group-hover:text-accent",
+          video.client ? "mt-0.5" : "mt-3",
+        )}
+      >
+        {video.title}
+      </span>
+      <span className="sr-only">, play video</span>
+    </button>
   );
 }
 
-function VideoModal({
+export function VideoDialog({
   video,
   onClose,
-  reduced,
 }: {
   video: AiVideo | null;
   onClose: () => void;
-  reduced: boolean;
 }) {
-  useEffect(() => {
-    if (!video) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [video, onClose]);
+  const ref = useRef<HTMLDialogElement>(null);
 
-  const portrait = video ? isPortrait(video) : false;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (video && !el.open) el.showModal();
+    if (!video && el.open) el.close();
+  }, [video]);
 
   return (
-    <AnimatePresence>
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-labelledby="video-title"
+      className={cn(
+        "m-auto w-[calc(100%-2rem)] rounded-xl border border-line bg-bg p-0 text-ink",
+        video?.landscape ? "max-w-4xl" : "max-w-[min(420px,calc((100dvh-10rem)*9/16))]",
+      )}
+    >
       {video ? (
-        <motion.div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 px-4 py-10 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="video-modal-title"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) onClose();
-          }}
-        >
-          <motion.div
-            initial={{ scale: reduced ? 1 : 0.96, opacity: 0, y: 16 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.98, opacity: 0, y: 8 }}
-            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+        <div className="p-3 sm:p-4">
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm text-soft">
+                {video.client ?? video.category} · {video.duration}
+              </p>
+              <h2 id="video-title" className="font-display text-lg font-extrabold leading-snug">
+                {video.title}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close video"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line hover:border-accent hover:text-accent"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+          <div
             className={cn(
-              "glass-panel glow-ring max-h-[92vh] w-full overflow-y-auto p-4 md:p-6",
-              portrait ? "max-w-sm" : "max-w-4xl",
+              "overflow-hidden rounded-lg bg-black",
+              video.landscape ? "aspect-video" : "aspect-[9/16]",
             )}
           >
-            <div
-              className={cn(
-                "overflow-hidden bg-black",
-                portrait ? "aspect-[9/16]" : "aspect-video",
-              )}
-            >
-              {video.src ? (
-                <video
-                  src={video.src}
-                  poster={video.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full"
-                />
-              ) : video.embedUrl ? (
-                <iframe
-                  src={video.embedUrl}
-                  title={video.title}
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
-              ) : null}
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-muted">
-                  {video.client ?? video.category}
-                </p>
-                <h2
-                  id="video-modal-title"
-                  className="mt-1 text-xl font-bold text-foreground md:text-2xl"
-                >
-                  {video.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                className="focus-orbit border border-white/20 px-4 py-2 text-sm font-semibold text-foreground hover:border-accent-cyan"
-                onClick={onClose}
+            {video.embedUrl ? (
+              <iframe
+                src={video.embedUrl}
+                title={video.title}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            ) : (
+              <video
+                key={video.id}
+                src={videoSrc(video)}
+                poster={videoPoster(video)}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className="h-full w-full"
               >
-                Close
-              </button>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {video.description}
-            </p>
-          </motion.div>
-        </motion.div>
+                Your browser can&apos;t play this video.
+              </video>
+            )}
+          </div>
+          <p className="mt-3 text-sm text-soft">{video.description}</p>
+        </div>
       ) : null}
-    </AnimatePresence>
+    </dialog>
   );
+}
+
+function slug(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
