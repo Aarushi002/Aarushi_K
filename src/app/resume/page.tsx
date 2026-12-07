@@ -1,30 +1,43 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Download, ExternalLink } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Resume",
+  description: "Aarushi Krishna's resume.",
+};
 
 export default function ResumePage() {
   return (
-    <main className="min-h-screen bg-base px-4 pb-10 pt-28 md:px-8">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-            Resume
-          </h1>
-          <Link
+    <div className="mx-auto max-w-5xl px-5 pb-20 pt-14 md:px-8 md:pt-20">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Resume</h1>
+        <div className="flex flex-wrap gap-3">
+          <a
             href="/resume.pdf"
-            download
-            className="focus-orbit inline-flex items-center rounded-md border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-foreground transition hover:border-accent-cyan hover:bg-accent-cyan/10"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 rounded-md border border-ink px-4 py-2.5 font-bold hover:border-accent hover:text-accent"
           >
-            Download Resume
-          </Link>
+            <ExternalLink className="h-4 w-4" aria-hidden /> Open PDF
+          </a>
+          <a
+            href="/resume.pdf"
+            download="Aarushi-Krishna-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 font-bold text-on-accent hover:bg-accent-hover"
+          >
+            <Download className="h-4 w-4" aria-hidden /> Download
+          </a>
         </div>
-
-        <div className="overflow-hidden rounded-xl border border-white/10 bg-surface">
-          <iframe
-            src="/resume.pdf"
-            title="Aarushi Krishna Resume"
-            className="h-[80vh] w-full"
-          />
-        </div>
-      </section>
-    </main>
+      </div>
+      <iframe
+        src="/resume.pdf#view=FitH"
+        title="Aarushi Krishna's resume"
+        className="mt-8 hidden h-[85vh] w-full rounded-lg border border-line md:block"
+      />
+      <p className="mt-8 text-soft md:hidden">
+        Phones don&apos;t show PDFs well inside a page, so use the buttons above to open or
+        save it.
+      </p>
+    </div>
   );
 }

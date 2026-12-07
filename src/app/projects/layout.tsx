@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects — My Portfolio",
-  description:
-    "Selected work — MERN, Shopify, WordPress, and interactive UI engineering.",
+  title: "Websites",
+  description: "Live websites by Aarushi Krishna, built with React, Node, Shopify, WordPress and WooCommerce.",
 };
 
-export default function ProjectsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

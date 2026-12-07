@@ -2,208 +2,110 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Laptop, Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-import { hireMeConfettiClick, hireMeConfettiHover } from "@/lib/hireMeConfetti";
-import { scrollToSection } from "@/lib/utils";
-import { useSound } from "@/context/SoundContext";
-import { SoundToggle } from "@/components/SoundToggle";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "skills", label: "Skills", href: "/#skills" },
-  { id: "projects", label: "Projects", href: "/projects" },
-  { id: "ai-videos", label: "AI Videos", href: "/ai-videos" },
-  { id: "resume", label: "Resume", href: "/resume" },
-  { id: "contact", label: "Hire Me", href: "/#contact" },
-] as const;
+  { href: "/projects", label: "Websites" },
+  { href: "/ai-videos", label: "AI videos" },
+  { href: "/#about", label: "About" },
+  { href: "/resume", label: "Resume" },
+];
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { playTick } = useSound();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
+    setOpenOn((typeof v === "function" ? v(open) : v) ? pathname : null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const isActive = (href: string) => !href.includes("#") && pathname === href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-base/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <Link
-          href="/#home"
-          onClick={(e) => {
-            playTick();
-            if (pathname === "/") {
-              e.preventDefault();
-              // Clear hash first so the browser does not apply a second anchor scroll
-              // that fights programmatic scroll and ends mid-page.
-              window.history.replaceState(null, "", "/");
-              scrollToSection("home");
-              window.history.replaceState(null, "", "/#home");
-            }
-          }}
-          className="focus-orbit group flex items-center gap-2 text-left sm:gap-2.5"
-          aria-label="Welcome to My Portfolio — home"
+          href="/"
+          className="font-display text-lg font-extrabold tracking-tight text-ink"
         >
-          <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/55 bg-accent/10 text-accent shadow-[0_0_18px_rgba(124,58,237,0.35)] transition group-hover:border-accent-cyan group-hover:bg-accent-cyan/10 group-hover:text-accent-cyan group-hover:shadow-[0_0_24px_rgba(34,211,238,0.28)] sm:h-10 sm:w-10"
-            aria-hidden
-          >
-            <Laptop
-              className="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]"
-              strokeWidth={2.1}
-            />
-          </span>
-          <span className="hidden min-w-0 leading-none sm:inline">
-            <span className="text-[11px] font-bold leading-snug tracking-tight text-foreground md:text-xs lg:text-sm">
-              Welcome to My Portfolio
-            </span>
-          </span>
+          Aarushi Krishna
         </Link>
 
-        <nav className="hidden items-center gap-0 md:flex" aria-label="Primary">
-          {LINKS.map((l) => {
-            const href =
-              l.id === "projects" && pathname === "/projects"
-                ? "#projects"
-                : l.id === "contact" && pathname === "/projects"
-                  ? "#contact"
-                : l.href;
-            const base =
-              "focus-orbit border-b-2 border-transparent px-4 py-2 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-cyan hover:text-foreground";
-
-            if (l.id === "contact") {
-              return (
-                <Link
-                  key={l.id}
-                  href={href}
-                  onMouseEnter={hireMeConfettiHover}
-                  onClick={(e) => {
-                    hireMeConfettiClick(e);
-                    playTick();
-                    if (pathname === "/") {
-                      e.preventDefault();
-                      window.history.replaceState(null, "", "/");
-                      scrollToSection("contact");
-                      window.history.replaceState(null, "", "/#contact");
-                    }
-                  }}
-                  className={base}
-                >
-                  {l.label}
-                </Link>
-              );
-            }
-
-            return (
-              <Link
-                key={l.id}
-                href={href}
-                onClick={(e) => {
-                  playTick();
-                  if (l.id === "home") {
-                    if (pathname === "/") {
-                      e.preventDefault();
-                      window.history.replaceState(null, "", "/");
-                      scrollToSection("home");
-                      window.history.replaceState(null, "", "/#home");
-                    }
-                  } else if (l.id === "skills" && pathname !== "/") {
-                    e.preventDefault();
-                    window.location.assign("/#skills");
-                  }
-                }}
-                className={base}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={cn(
+                "rounded-md px-3 py-2 text-[15px] text-soft transition-colors hover:text-ink",
+                isActive(l.href) && "text-ink underline decoration-accent decoration-2 underline-offset-8",
+              )}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/#contact"
+            className="ml-2 rounded-md bg-accent px-4 py-2 text-[15px] font-bold text-on-accent transition-colors hover:bg-accent-hover"
+          >
+            Get in touch
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
-          <SoundToggle />
+          <ThemeToggle />
           <button
             type="button"
-            className="focus-orbit flex h-10 w-10 items-center justify-center border border-white/10 bg-surface md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.nav
-            id="mobile-nav"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="flex flex-col border-t border-white/10 bg-base md:hidden"
-          >
-            {LINKS.map((l) => {
-              const href =
-                l.id === "projects" && pathname === "/projects"
-                  ? "#projects"
-                  : l.id === "contact" && pathname === "/projects"
-                    ? "#contact"
-                  : l.href;
-              const base =
-                "focus-orbit border-b border-white/5 px-4 py-4 text-left text-sm font-semibold uppercase tracking-wide text-muted hover:bg-surface hover:text-accent-cyan";
-
-              if (l.id === "contact") {
-                return (
-                  <Link
-                    key={l.id}
-                    href={href}
-                    className={base}
-                    onMouseEnter={hireMeConfettiHover}
-                    onClick={(e) => {
-                      hireMeConfettiClick(e);
-                      playTick();
-                      if (pathname === "/") {
-                        e.preventDefault();
-                        window.history.replaceState(null, "", "/");
-                        scrollToSection("contact");
-                        window.history.replaceState(null, "", "/#contact");
-                      }
-                      setOpen(false);
-                    }}
-                  >
-                    {l.label}
-                  </Link>
-                );
-              }
-
-              return (
+      {open ? (
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="border-t border-line bg-bg px-5 pb-5 md:hidden"
+        >
+          <ul>
+            {LINKS.map((l) => (
+              <li key={l.href}>
                 <Link
-                  key={l.id}
-                  href={href}
-                  className={base}
-                  onClick={(e) => {
-                    playTick();
-                    if (l.id === "home") {
-                      if (pathname === "/") {
-                        e.preventDefault();
-                        window.history.replaceState(null, "", "/");
-                        scrollToSection("home");
-                        window.history.replaceState(null, "", "/#home");
-                      }
-                    } else if (l.id === "skills" && pathname !== "/") {
-                      e.preventDefault();
-                      window.location.assign("/#skills");
-                    }
-                    setOpen(false);
-                  }}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className="block border-b border-line py-4 text-lg text-ink"
                 >
                   {l.label}
                 </Link>
-              );
-            })}
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/#contact"
+            onClick={() => setOpen(false)}
+            className="mt-5 block rounded-md bg-accent px-4 py-3 text-center font-bold text-on-accent"
+          >
+            Get in touch
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }

@@ -1,153 +1,115 @@
 @import "tailwindcss";
 
-/* Design tokens — neon violet / cyan identity */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --base: #06070a;
-  --surface: #0d1117;
-  --raised: #111827;
-  --accent: #7c3aed;
-  --accent-cyan: #22d3ee;
-  --lavender: #a78bfa;
-  --sky: #38bdf8;
-  --foreground: #e5e7eb;
-  --muted: #9ca3af;
-  --glow-violet: rgba(124, 58, 237, 0.6);
-  --glass: rgba(255, 255, 255, 0.05);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  --bg: #ffffff;
+  --bg-tint: #fff5f4;
+  --text: #1b1516;
+  --text-soft: #5c5254;
+  --line: #eadfdf;
+  --brand: #ff1f1f;
+  --accent: #c8150d;
+  --accent-hover: #a5100a;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #141011;
+  --bg-tint: #1e1718;
+  --text: #f4eeee;
+  --text-soft: #b9adae;
+  --line: #352b2c;
+  --accent: #ff5247;
+  --accent-hover: #ff7a70;
+  --on-accent: #1a0706;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--base);
-  --color-foreground: #e5e7eb;
-  --font-sans: var(--font-syne);
-  --font-mono: var(--font-plex);
-  --color-base: #06070a;
-  --color-surface: #0d1117;
-  --color-raised: #111827;
-  /* Legacy aliases used in components */
-  --color-void: #06070a;
-  --color-elevated: #0d1117;
-  --color-accent: #7c3aed;
-  --color-accent-cyan: #22d3ee;
-  --color-lavender: #a78bfa;
-  --color-sky: #38bdf8;
-  --color-muted: #9ca3af;
+  --color-bg: var(--bg);
+  --color-tint: var(--bg-tint);
+  --color-ink: var(--text);
+  --color-soft: var(--text-soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 body {
-  background-color: var(--base);
-  color: var(--foreground);
-  font-family: var(--font-syne), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: var(--noise);
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
-.holo-text {
-  background: linear-gradient(
-    120deg,
-    #e5e7eb 0%,
-    var(--lavender) 35%,
-    var(--accent-cyan) 65%,
-    var(--accent) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.glass-panel {
-  background: var(--glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 0 40px rgba(124, 58, 237, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.glow-ring {
-  box-shadow: 0 0 24px var(--glow-violet), 0 0 0 1px rgba(124, 58, 237, 0.25);
-}
-
-.focus-orbit:focus-visible {
-  outline: 2px solid var(--accent-cyan);
+:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.section-band-warm {
-  background-color: var(--surface);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  position: relative;
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
 }
 
-.section-band-cool {
-  background-color: var(--raised);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  position: relative;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
 }
 
-.surface-card {
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.surface-card:hover {
-  border-color: rgba(34, 211, 238, 0.35);
-  box-shadow: 0 0 28px rgba(124, 58, 237, 0.15);
-}
-
-@media (pointer: fine) {
-  body.custom-cursor-on,
-  body.custom-cursor-on * {
-    cursor: none !important;
-  }
-}
-
-/* RedBlackNode — keep in utilities layer so it wins over Tailwind defaults */
-@layer utilities {
-  .redblacknode-band {
-    color: #ff1f1f;
-  }
-  .redblacknode-band :is(p, a, span) {
-    color: #ff1f1f !important;
-    -webkit-text-fill-color: #ff1f1f;
-  }
-  .redblacknode-band a:visited,
-  .redblacknode-band a:hover,
-  .redblacknode-band a:active,
-  .redblacknode-band a:focus,
-  .redblacknode-band a:focus-visible {
-    color: #ff1f1f !important;
-    -webkit-text-fill-color: #ff1f1f;
-  }
-  .redblacknode-band svg {
-    color: #ff1f1f !important;
-    stroke: #ff1f1f !important;
-  }
+html:has(dialog[open]) {
+  overflow: hidden;
 }

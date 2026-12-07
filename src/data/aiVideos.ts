@@ -1,184 +1,243 @@
 export type AiVideoCategory =
-  | "Cleaning & ASMR"
-  | "Kids Poems & Stories"
-  | "Explainers";
+  | "Films & series"
+  | "Ads"
+  | "Explainers"
+  | "Kids' poems & stories"
+  | "Cleaning & ASMR";
 
 export interface AiVideo {
   id: string;
   title: string;
   category: AiVideoCategory;
-  /** Optional client / brand name shown above the title. */
   client?: string;
   description: string;
-  tags: string[];
-  /** Self-hosted file, e.g. "/ai-videos/brand-promo.mp4" (place it in public/ai-videos/). */
-  src?: string;
-  /** Embed URL for hosted videos, e.g. "https://www.youtube.com/embed/VIDEO_ID" or "https://player.vimeo.com/video/VIDEO_ID". */
+  duration: string;
+  landscape?: boolean;
+  // Use this instead of a local file for anything hosted on YouTube or Vimeo,
+  // e.g. "https://www.youtube-nocookie.com/embed/VIDEO_ID"
   embedUrl?: string;
-  /** Optional thumbnail, e.g. "/ai-videos/brand-promo.jpg". */
-  poster?: string;
-  /** Video shape — defaults to "portrait" (9:16 reels). Use "landscape" for 16:9. */
-  orientation?: "landscape" | "portrait";
 }
 
 export const aiVideoCategories: AiVideoCategory[] = [
-  "Cleaning & ASMR",
-  "Kids Poems & Stories",
+  "Films & series",
+  "Ads",
   "Explainers",
+  "Kids' poems & stories",
+  "Cleaning & ASMR",
 ];
 
+export const videoSrc = (v: AiVideo) => `/videos/${v.id}.mp4`;
+export const videoPoster = (v: AiVideo) => `/videos/posters/${v.id}.jpg`;
+
 export const aiVideos: AiVideo[] = [
-  // Cleaning & ASMR
   {
-    id: "grime-ceiling-fan",
-    title: "10 Years of Grime on One Ceiling Fan",
-    category: "Cleaning & ASMR",
-    description: "Satisfying before-and-after cleaning reel of a neglected ceiling fan.",
-    tags: ["Short", "ASMR", "Cleaning"],
-    src: "/ai-videos/10 YEARS of Grime on ONE Ceiling Fan.mp4",
+    id: "kanimaya",
+    title: "Kanimaya: The Last Christmas Wish",
+    category: "Films & series",
+    description: "A ten-minute animated short film, made end to end with AI video tools.",
+    duration: "10:37",
+    landscape: true,
   },
   {
-    id: "dirt-hiding-one-room",
-    title: "All This Dirt Was Hiding in One Room",
-    category: "Cleaning & ASMR",
-    description: "A single room taken from hidden grime to spotless in under a minute.",
-    tags: ["Short", "ASMR", "Cleaning"],
-    src: "/ai-videos/ALL This Dirt Was Hiding in ONE Room.mp4",
+    id: "ira-ep1",
+    title: "Ira, episode 1",
+    category: "Films & series",
+    description: "The first episode of Ira, a vertical story series.",
+    duration: "1:07",
   },
   {
-    id: "burnt-pan-spotless",
-    title: "Burnt Pan to Spotless",
-    category: "Cleaning & ASMR",
-    description: "Satisfying cleaning ASMR restoring a scorched pan.",
-    tags: ["Short", "ASMR", "Kitchen"],
-    src: "/ai-videos/Burnt Pan to SPOTLESS Satisfying Cleaning ASMR.mp4",
+    id: "ira-ep2",
+    title: "Ira, episode 2",
+    category: "Films & series",
+    description: "Episode two of Ira.",
+    duration: "0:58",
   },
   {
-    id: "places-everyone-forgets",
-    title: "Cleaning the Places Everyone Forgets",
-    category: "Cleaning & ASMR",
-    description: "Deep-cleaning the overlooked corners of the home.",
-    tags: ["Short", "Cleaning", "Tips"],
-    src: "/ai-videos/Cleaning the Places Everyone FORGETS.mp4",
-  },
-  {
-    id: "extreme-deep-clean",
-    title: "Extreme Deep Clean: Filthy to Spotless",
-    category: "Cleaning & ASMR",
-    description: "High-impact deep-clean transformation with ASMR sound design.",
-    tags: ["Short", "ASMR", "Transformation"],
-    src: "/ai-videos/Extreme Deep Clean ASMR FILTHY to SPOTLESS!.mp4",
-  },
-  {
-    id: "patio-power-wash",
-    title: "Filthy Patio to Spotless Power Wash",
-    category: "Cleaning & ASMR",
-    description: "Satisfying power-wash reveal of an outdoor patio.",
-    tags: ["Short", "Power Wash", "Outdoor"],
-    src: "/ai-videos/FILTHY Patio to SPOTLESS Satisfying Power Wash.mp4",
-  },
-  {
-    id: "floor-was-black",
-    title: "I Thought This Floor Was Black… Until I Cleaned It",
-    category: "Cleaning & ASMR",
-    description: "Hook-driven floor-cleaning reveal built for short-form retention.",
-    tags: ["Short", "Reveal", "Cleaning"],
-    src: "/ai-videos/AIcleaning.mp4",
-  },
-  {
-    id: "kitchen-cleaning",
-    title: "Kitchen Cleaning",
-    category: "Cleaning & ASMR",
-    description: "Kitchen deep-clean reel with satisfying close-ups.",
-    tags: ["Short", "Kitchen", "Cleaning"],
-    src: "/ai-videos/KitchenCleaning.mp4",
-  },
-  {
-    id: "bathroom-months",
-    title: "This Bathroom Hasn't Been Cleaned in Months",
-    category: "Cleaning & ASMR",
-    description: "Bathroom rescue from neglected to sparkling.",
-    tags: ["Short", "Bathroom", "Transformation"],
-    src: "/ai-videos/This Bathroom Hasn’t Been Cleaned in MONTHS.mp4",
+    id: "ira-ep3",
+    title: "Ira, episode 3",
+    category: "Films & series",
+    description: "Episode three of Ira.",
+    duration: "1:37",
   },
 
-  // Kids Poems & Stories
   {
-    id: "dragon-poem",
-    title: "Dragon Poem",
-    category: "Kids Poems & Stories",
-    description: "Animated children's poem about a dragon.",
-    tags: ["Kids", "Poem", "Animation"],
-    src: "/ai-videos/Dragon-Poem.mp4",
-  },
-  {
-    id: "ducks-song",
-    title: "Ducks Song",
-    category: "Kids Poems & Stories",
-    description: "Sing-along kids' song featuring ducks.",
-    tags: ["Kids", "Song", "Animation"],
-    src: "/ai-videos/DucksSong.mp4",
-  },
-  {
-    id: "rabbit-poem",
-    title: "Rabbit Poem",
-    category: "Kids Poems & Stories",
-    description: "Short animated children's poem about a rabbit.",
-    tags: ["Kids", "Poem", "Animation"],
-    src: "/ai-videos/Rabbit-Poem.mp4",
-  },
-  {
-    id: "nani-mangoes",
-    title: "Nani & the Mangoes",
-    category: "Kids Poems & Stories",
-    description: "Animated kids' story about Nani and mangoes.",
-    tags: ["Kids", "Story", "Animation"],
-    src: "/ai-videos/NaniMangoes.mp4",
-  },
-  {
-    id: "kids-story",
-    title: "Kids Story",
-    category: "Kids Poems & Stories",
-    description: "Animated storytelling video for young viewers.",
-    tags: ["Kids", "Story", "Animation"],
-    src: "/ai-videos/Kids.mp4",
-  },
-  {
-    id: "kids-poem-1",
-    title: "Kids Poem I",
-    category: "Kids Poems & Stories",
-    description: "Animated nursery-style poem for children.",
-    tags: ["Kids", "Poem", "Animation"],
-    src: "/ai-videos/KidPoem.mp4",
-  },
-  {
-    id: "kids-poem-2",
-    title: "Kids Poem II",
-    category: "Kids Poems & Stories",
-    description: "Animated nursery-style poem for children.",
-    tags: ["Kids", "Poem", "Animation"],
-    src: "/ai-videos/Kids-Poem.mp4",
-  },
-  {
-    id: "kids-poem-3",
-    title: "Kids Poem III",
-    category: "Kids Poems & Stories",
-    description: "Animated nursery-style poem for children.",
-    tags: ["Kids", "Poem", "Animation"],
-    src: "/ai-videos/KidsPoem.mp4",
+    id: "ously-ad",
+    title: "OUSLY premium ad",
+    client: "OUSLY",
+    category: "Ads",
+    description: "A 15-second vertical ad for OUSLY.",
+    duration: "0:15",
   },
 
-  // Explainers
+  {
+    id: "what-if-clocks",
+    title: "What if every clock on Earth was off by one second?",
+    category: "Explainers",
+    description: "Short explainer on what one lost second would break.",
+    duration: "0:56",
+  },
+  {
+    id: "what-if-gps",
+    title: "What if GPS stopped working for 24 hours?",
+    category: "Explainers",
+    description: "Short explainer on a day without GPS.",
+    duration: "0:53",
+  },
+  {
+    id: "what-if-teeth",
+    title: "What if you didn't brush your teeth for a year?",
+    category: "Explainers",
+    description: "Short explainer on a year without brushing.",
+    duration: "0:54",
+  },
+  {
+    id: "what-if-earth-hole",
+    title: "What if you dug a hole straight through the Earth?",
+    category: "Explainers",
+    description: "Short explainer on falling through the planet.",
+    duration: "0:52",
+  },
+  {
+    id: "what-if-no-sleep",
+    title: "What if you stopped sleeping?",
+    category: "Explainers",
+    description: "Short explainer on what happens without sleep.",
+    duration: "0:54",
+  },
   {
     id: "health-ai",
     title: "Health AI",
     category: "Explainers",
-    description: "AI-produced health explainer reel.",
-    tags: ["Health", "Explainer", "Short"],
-    src: "/ai-videos/healthAI.mp4",
+    description: "Health explainer reel.",
+    duration: "0:33",
   },
 
-  // Not listed: "`I Deep Cleaned an ENTIRE Filthy House ASMR.mp4" (160 MB, 16 min, 16:9)
-  // exceeds GitHub's 100 MB file limit — host it on YouTube and add it with `embedUrl`
-  // and orientation: "landscape".
+  {
+    id: "nani-mangoes",
+    title: "Nani and the mangoes",
+    category: "Kids' poems & stories",
+    description: "Animated kids' story about Nani and her mangoes.",
+    duration: "2:30",
+  },
+  {
+    id: "kids-story",
+    title: "Kids' story",
+    category: "Kids' poems & stories",
+    description: "Animated story for young children.",
+    duration: "1:20",
+  },
+  {
+    id: "dragon-poem",
+    title: "Dragon poem",
+    category: "Kids' poems & stories",
+    description: "Animated children's poem about a dragon.",
+    duration: "0:37",
+  },
+  {
+    id: "ducks-song",
+    title: "Ducks song",
+    category: "Kids' poems & stories",
+    description: "Sing-along song about ducks.",
+    duration: "0:28",
+  },
+  {
+    id: "rabbit-poem",
+    title: "Rabbit poem",
+    category: "Kids' poems & stories",
+    description: "Short animated poem about a rabbit.",
+    duration: "0:20",
+  },
+  {
+    id: "kids-poem-1",
+    title: "Kids' poem 1",
+    category: "Kids' poems & stories",
+    description: "Nursery-style animated poem.",
+    duration: "0:33",
+  },
+  {
+    id: "kids-poem-2",
+    title: "Kids' poem 2",
+    category: "Kids' poems & stories",
+    description: "Nursery-style animated poem.",
+    duration: "0:33",
+  },
+  {
+    id: "kids-poem-3",
+    title: "Kids' poem 3",
+    category: "Kids' poems & stories",
+    description: "Nursery-style animated poem.",
+    duration: "0:15",
+  },
+
+  {
+    id: "deep-clean-house",
+    title: "Deep cleaning an entire house",
+    category: "Cleaning & ASMR",
+    description: "Long-form cleaning video, a whole house from start to finish.",
+    duration: "15:47",
+    landscape: true,
+  },
+  {
+    id: "ceiling-fan",
+    title: "Ten years of grime on one ceiling fan",
+    category: "Cleaning & ASMR",
+    description: "Before-and-after clean of a neglected ceiling fan.",
+    duration: "0:48",
+  },
+  {
+    id: "dirt-one-room",
+    title: "All this dirt was hiding in one room",
+    category: "Cleaning & ASMR",
+    description: "One room, grimy to spotless.",
+    duration: "0:44",
+  },
+  {
+    id: "burnt-pan",
+    title: "Burnt pan to spotless",
+    category: "Cleaning & ASMR",
+    description: "Restoring a scorched pan.",
+    duration: "1:02",
+  },
+  {
+    id: "forgotten-places",
+    title: "Cleaning the places everyone forgets",
+    category: "Cleaning & ASMR",
+    description: "The corners of a home nobody gets to.",
+    duration: "0:56",
+  },
+  {
+    id: "extreme-deep-clean",
+    title: "Extreme deep clean",
+    category: "Cleaning & ASMR",
+    description: "Filthy to spotless, with close-up sound.",
+    duration: "0:42",
+  },
+  {
+    id: "patio-power-wash",
+    title: "Patio power wash",
+    category: "Cleaning & ASMR",
+    description: "Power-washing a dirty outdoor patio.",
+    duration: "0:49",
+  },
+  {
+    id: "floor-was-black",
+    title: "I thought this floor was black",
+    category: "Cleaning & ASMR",
+    description: "A floor that turns out not to be black at all.",
+    duration: "0:52",
+  },
+  {
+    id: "kitchen",
+    title: "Kitchen clean",
+    category: "Cleaning & ASMR",
+    description: "Kitchen deep clean with close-ups.",
+    duration: "0:59",
+  },
+  {
+    id: "bathroom",
+    title: "This bathroom hasn't been cleaned in months",
+    category: "Cleaning & ASMR",
+    description: "A neglected bathroom brought back.",
+    duration: "0:43",
+  },
 ];
