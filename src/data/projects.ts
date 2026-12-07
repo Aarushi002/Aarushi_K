@@ -11,7 +11,6 @@ export interface Project {
   tags: string[];
   href: string;
   featured?: boolean;
-  noPreview?: boolean;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -32,16 +31,6 @@ export const projects: Project[] = [
     href: "https://www.offshorecompanyreg.com/",
   },
   {
-    id: "phact",
-    noPreview: true,
-    title: "pHact | ProCaps Labs",
-    category: "MERN Stack",
-    description:
-      "Product site for a soap-free skin cleansing bar from ProCaps Labs.",
-    tags: ["React", "E-commerce", "Brand"],
-    href: "https://phact.procapslabs.com/",
-  },
-  {
     id: "love-cuba",
     title: "Love Cuba",
     category: "MERN Stack",
@@ -49,16 +38,6 @@ export const projects: Project[] = [
       "Travel site for Cuba holidays, with photo-led pages and sample itineraries.",
     tags: ["Travel", "Content", "UI"],
     href: "https://share.google/mQrUBNa9fktu82zax",
-  },
-  {
-    id: "talent-by-design",
-    noPreview: true,
-    title: "Talent by Design",
-    category: "MERN Stack",
-    description:
-      "Site for a change-management consultancy and its POD-360 programme.",
-    tags: ["Consulting", "MERN", "CMS"],
-    href: "https://talent-by-design.vercel.app/",
   },
   {
     id: "gammaflow-capital",
@@ -163,16 +142,6 @@ export const projects: Project[] = [
     href: "https://vivekanandahospital.in/",
   },
   {
-    id: "honeycroft",
-    noPreview: true,
-    title: "Honeycroft",
-    category: "WordPress & WooCommerce",
-    description:
-      "WordPress site for a care and community services provider in Australia.",
-    tags: ["Community", "WordPress", "Care"],
-    href: "https://honeycroft.com.au/",
-  },
-  {
     id: "lyka-furniture",
     title: "Lyka Furniture",
     category: "WordPress & WooCommerce",
@@ -180,16 +149,6 @@ export const projects: Project[] = [
       "WooCommerce furniture shop with product sizes and room photos.",
     tags: ["WooCommerce", "Catalog", "Interior"],
     href: "https://lykafurniture.com/",
-  },
-  {
-    id: "zendra-hr",
-    noPreview: true,
-    title: "Zendra HR",
-    category: "WordPress & WooCommerce",
-    description:
-      "WordPress site for an HR services firm, with service tiers and an enquiry form.",
-    tags: ["WordPress", "HR", "Lead Gen"],
-    href: "https://zendrahr.com.au/",
   },
   {
     id: "brockerhoff-llc",

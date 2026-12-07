@@ -137,20 +137,14 @@ export function ProjectCard({ project }: { project: Project }) {
           <span className="truncate">{hostOf(project.href)}</span>
         </span>
         <span className="block aspect-[16/10] overflow-hidden">
-          {project.noPreview ? (
-            <span className="flex h-full w-full items-center justify-center p-6 text-center font-display text-2xl font-extrabold text-soft">
-              {project.title}
-            </span>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={`/projects/${project.id}.jpg`}
-              alt={`Home page of ${project.title}`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/projects/${project.id}.jpg`}
+            alt={`Home page of ${project.title}`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
         </span>
       </span>
       <span className="mt-4 flex items-start justify-between gap-3">
