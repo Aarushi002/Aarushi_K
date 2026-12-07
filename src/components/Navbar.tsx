@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/projects", label: "Websites" },
+  { href: "/projects", label: "Projects" },
   { href: "/ai-videos", label: "AI videos" },
   { href: "/#about", label: "About" },
   { href: "/resume", label: "Resume" },

@@ -11,6 +11,7 @@ export interface Project {
   tags: string[];
   href: string;
   featured?: boolean;
+  noPreview?: boolean;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -32,6 +33,7 @@ export const projects: Project[] = [
   },
   {
     id: "phact",
+    noPreview: true,
     title: "pHact | ProCaps Labs",
     category: "MERN Stack",
     description:
@@ -50,6 +52,7 @@ export const projects: Project[] = [
   },
   {
     id: "talent-by-design",
+    noPreview: true,
     title: "Talent by Design",
     category: "MERN Stack",
     description:
@@ -161,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     id: "honeycroft",
+    noPreview: true,
     title: "Honeycroft",
     category: "WordPress & WooCommerce",
     description:
@@ -179,6 +183,7 @@ export const projects: Project[] = [
   },
   {
     id: "zendra-hr",
+    noPreview: true,
     title: "Zendra HR",
     category: "WordPress & WooCommerce",
     description:
