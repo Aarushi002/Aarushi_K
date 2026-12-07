@@ -23,9 +23,10 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-soft">
-            I build full-stack web apps and websites with React, Node, Express and
-            MongoDB, plus Shopify and WordPress when that&apos;s the right tool. {projects.length}{" "}
-            of them are live. I run my own studio,{" "}
+            I build websites, full-stack applications, eCommerce stores and automations.
+            I work primarily with React, Node.js, Express and MongoDB, along with Shopify
+            and WordPress. I&apos;ve built over 20 live projects and run my own development
+            studio,{" "}
             <a
               href="https://www.redblacknode.com/"
               target="_blank"
@@ -34,7 +35,8 @@ export default function Home() {
             >
               RedBlackNode
             </a>
-            , and on the side I make AI videos.
+            . When I&apos;m not writing code, I&apos;m usually experimenting with AI
+            filmmaking and video production.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
