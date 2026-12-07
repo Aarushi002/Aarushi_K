@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
 import { HandmadeSlot } from "@/components/HandmadeSlot";
 import { HeroVisual } from "@/components/HeroVisual";
-import { ProjectRow } from "@/components/ProjectsShowcase";
+import { ProjectGrid } from "@/components/ProjectsShowcase";
 import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
@@ -104,22 +104,13 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <SectionHeader
-          title="A few websites I've built"
-          intro={`${featured.length} of the ${projects.length} live sites. Each one opens in a new tab.`}
-        />
-        <ul className="divide-y divide-line border-y border-line">
-          {featured.map((p) => (
-            <li key={p.id}>
-              <ProjectRow project={p} />
-            </li>
-          ))}
-        </ul>
+        <SectionHeader title="A few projects I've built" />
+        <ProjectGrid projects={featured} columns={2} />
         <Link
           href="/projects"
-          className="mt-8 inline-flex items-center gap-2 font-bold text-accent underline-offset-4 hover:underline"
+          className="mt-12 inline-flex items-center gap-2 font-bold text-accent underline-offset-4 hover:underline"
         >
-          All {projects.length} websites <ArrowRight className="h-4 w-4" aria-hidden />
+          View all my projects <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </section>
 

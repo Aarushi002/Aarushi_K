@@ -48,7 +48,7 @@ export function ProjectsShowcase() {
         />
         <label className="flex w-full items-center gap-2 rounded-full border border-line px-4 focus-within:border-accent lg:max-w-xs">
           <Search className="h-4 w-4 shrink-0 text-soft" aria-hidden />
-          <span className="sr-only">Search websites</span>
+          <span className="sr-only">Search projects</span>
           <input
             type="search"
             value={query}
@@ -61,7 +61,7 @@ export function ProjectsShowcase() {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {groups.reduce((n, g) => n + g.list.length, 0)} websites shown
+        {groups.reduce((n, g) => n + g.list.length, 0)} projects shown
       </p>
 
       {groups.length === 0 ? (
@@ -75,7 +75,7 @@ export function ProjectsShowcase() {
             }}
             className="mt-2 text-accent underline underline-offset-4"
           >
-            Show all websites
+            Show all projects
           </button>
         </div>
       ) : (
@@ -84,17 +84,11 @@ export function ProjectsShowcase() {
             <section key={g.name} aria-labelledby={`grp-${g.name.replace(/\W+/g, "-")}`}>
               <h2
                 id={`grp-${g.name.replace(/\W+/g, "-")}`}
-                className="mb-2 font-display text-2xl font-extrabold tracking-tight"
+                className="mb-6 font-display text-2xl font-extrabold tracking-tight"
               >
                 {GROUP_TITLES[g.name]}
               </h2>
-              <ul className="divide-y divide-line border-t border-line">
-                {g.list.map((p) => (
-                  <li key={p.id}>
-                    <ProjectRow project={p} />
-                  </li>
-                ))}
-              </ul>
+              <ProjectGrid projects={g.list} />
             </section>
           ))}
         </div>
@@ -103,25 +97,70 @@ export function ProjectsShowcase() {
   );
 }
 
-export function ProjectRow({ project }: { project: Project }) {
+export function ProjectGrid({ projects, columns = 3 }: { projects: Project[]; columns?: 2 | 3 }) {
+  return (
+    <ul
+      className={
+        columns === 3
+          ? "grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
+          : "grid gap-x-6 gap-y-10 sm:grid-cols-2"
+      }
+    >
+      {projects.map((p) => (
+        <li key={p.id}>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group grid gap-1 py-5 sm:grid-cols-[minmax(0,14rem)_1fr_auto] sm:items-baseline sm:gap-6"
+      className="group block"
     >
-      <span className="font-display text-lg font-semibold text-ink group-hover:text-accent">
-        {project.title}
+      <span className="block overflow-hidden rounded-lg border border-line bg-tint transition-colors group-hover:border-accent">
+        <span className="flex items-center gap-2 border-b border-line px-3 py-2 text-xs text-soft">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-line" aria-hidden />
+          <span className="truncate">{hostOf(project.href)}</span>
+        </span>
+        <span className="block aspect-[16/10] overflow-hidden">
+          {project.noPreview ? (
+            <span className="flex h-full w-full items-center justify-center p-6 text-center font-display text-2xl font-extrabold text-soft">
+              {project.title}
+            </span>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`/projects/${project.id}.jpg`}
+              alt={`Home page of ${project.title}`}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          )}
+        </span>
       </span>
-      <span className="text-soft">
-        {project.description}
-        <span className="mt-1 block text-sm">{project.tags.join(" · ")}</span>
+      <span className="mt-4 flex items-start justify-between gap-3">
+        <span className="font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">
+          {project.title}
+        </span>
+        <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-soft group-hover:text-accent" aria-hidden />
       </span>
-      <span className="hidden items-center gap-1 text-sm text-soft group-hover:text-accent sm:inline-flex">
-        Visit
-        <ArrowUpRight className="h-4 w-4" aria-hidden />
-      </span>
+      <span className="mt-1 block text-soft">{project.description}</span>
+      <span className="mt-2 block text-sm text-soft">{project.tags.join(" · ")}</span>
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
