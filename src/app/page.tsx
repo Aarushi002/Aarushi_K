@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
-import { FeaturedVideos } from "@/components/FeaturedVideos";
 import { HandmadeSlot } from "@/components/HandmadeSlot";
+import { HeroVisual } from "@/components/HeroVisual";
 import { ProjectRow } from "@/components/ProjectsShowcase";
 import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/data/projects";
@@ -19,13 +19,13 @@ export default function Home() {
           <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             Hi, I&apos;m Aarushi.
             <span className="mt-3 block text-[0.55em] font-semibold leading-tight text-soft">
-              I build websites and make <span className="text-accent">AI videos.</span>
+              I&apos;m a <span className="text-accent">software developer.</span>
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-soft">
-            I&apos;m a full-stack developer. I&apos;ve shipped {projects.length} live sites with
-            React, Node, Shopify and WordPress, and I make short films, ads and explainers
-            with AI video tools. I also run{" "}
+            I build full-stack web apps and websites with React, Node, Express and
+            MongoDB, plus Shopify and WordPress when that&apos;s the right tool. {projects.length}{" "}
+            of them are live. I run my own studio,{" "}
             <a
               href="https://www.redblacknode.com/"
               target="_blank"
@@ -34,25 +34,25 @@ export default function Home() {
             >
               RedBlackNode
             </a>
-            , my own studio.
+            , and on the side I make AI videos.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/projects"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 font-bold text-on-accent transition-colors hover:bg-accent-hover"
             >
-              See the websites <ArrowRight className="h-4 w-4" aria-hidden />
+              See my work <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
-              href="/ai-videos"
+              href="/#contact"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-ink px-6 py-3 font-bold text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              Watch the videos
+              Hire me
             </Link>
           </div>
         </div>
 
-        <FeaturedVideos />
+        <HeroVisual />
       </section>
 
       <section id="about" className="scroll-mt-20 border-y border-line bg-tint">
