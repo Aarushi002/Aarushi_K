@@ -6,7 +6,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://cdn.jsdelivr.net https://cdn.simpleicons.org",
   "font-src 'self'",
   "media-src 'self'",
   "connect-src 'self' https://api.web3forms.com",
