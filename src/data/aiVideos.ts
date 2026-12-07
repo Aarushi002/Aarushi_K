@@ -1,9 +1,10 @@
 export type AiVideoCategory =
-  | "Films & series"
-  | "Ads"
   | "Explainers"
   | "Kids' poems & stories"
-  | "Cleaning & ASMR";
+  | "Cleaning & ASMR"
+  | "Series"
+  | "Ads"
+  | "Widescreen 16:9";
 
 export interface AiVideo {
   id: string;
@@ -19,11 +20,12 @@ export interface AiVideo {
 }
 
 export const aiVideoCategories: AiVideoCategory[] = [
-  "Films & series",
-  "Ads",
   "Explainers",
   "Kids' poems & stories",
   "Cleaning & ASMR",
+  "Series",
+  "Ads",
+  "Widescreen 16:9",
 ];
 
 export const videoSrc = (v: AiVideo) => `/videos/${v.id}.mp4`;
@@ -33,7 +35,7 @@ export const aiVideos: AiVideo[] = [
   {
     id: "kanimaya",
     title: "Kanimaya: The Last Christmas Wish",
-    category: "Films & series",
+    category: "Widescreen 16:9",
     description: "A ten-minute animated short film, made end to end with AI video tools.",
     duration: "10:37",
     landscape: true,
@@ -41,21 +43,21 @@ export const aiVideos: AiVideo[] = [
   {
     id: "ira-ep1",
     title: "Ira, episode 1",
-    category: "Films & series",
+    category: "Series",
     description: "The first episode of Ira, a vertical story series.",
     duration: "1:07",
   },
   {
     id: "ira-ep2",
     title: "Ira, episode 2",
-    category: "Films & series",
+    category: "Series",
     description: "Episode two of Ira.",
     duration: "0:58",
   },
   {
     id: "ira-ep3",
     title: "Ira, episode 3",
-    category: "Films & series",
+    category: "Series",
     description: "Episode three of Ira.",
     duration: "1:37",
   },
@@ -172,7 +174,7 @@ export const aiVideos: AiVideo[] = [
   {
     id: "deep-clean-house",
     title: "Deep cleaning an entire house",
-    category: "Cleaning & ASMR",
+    category: "Widescreen 16:9",
     description: "Long-form cleaning video, a whole house from start to finish.",
     duration: "15:47",
     landscape: true,

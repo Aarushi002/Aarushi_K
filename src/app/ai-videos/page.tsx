@@ -10,7 +10,7 @@ export default function AiVideosPage() {
         <SectionHeader
           as="h1"
           title="AI videos"
-          intro={`${aiVideos.length} videos made with AI video, voice and animation tools: a short film, a series, ads, explainers, kids' poems and cleaning reels.`}
+          intro={`${aiVideos.length} videos made with AI video, voice and animation tools: explainers, kids' poems and stories, cleaning reels, a series, an ad and a short film.`}
         />
         <AiVideosShowcase />
       </div>
