@@ -77,15 +77,6 @@ export const projects: Project[] = [
     href: "https://linnet-atelier.vercel.app/",
   },
   {
-    id: "selvedge-boutique",
-    title: "Selvedge",
-    category: "MERN Stack",
-    description:
-      "Site for a small clothing boutique: the collection, the story behind each fabric and booking a visit.",
-    tags: ["MERN", "Boutique", "Catalog"],
-    href: "https://selvedge-boutique.vercel.app/",
-  },
-  {
     id: "skillswap-hub",
     title: "SkillSwap Hub",
     category: "MERN Stack",
@@ -93,6 +84,15 @@ export const projects: Project[] = [
       "Platform where people swap skills: learners find mentors and set up profiles.",
     tags: ["Community", "Auth", "MongoDB"],
     href: "https://skill-swap-frontend-gray.vercel.app/",
+  },
+  {
+    id: "selvedge-boutique",
+    title: "Selvedge",
+    category: "MERN Stack",
+    description:
+      "Site for a small clothing boutique: the collection, the story behind each fabric and booking a visit.",
+    tags: ["MERN", "Boutique", "Catalog"],
+    href: "https://selvedge-boutique.vercel.app/",
   },
   {
     id: "pure-femm",
