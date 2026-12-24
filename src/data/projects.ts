@@ -21,6 +21,33 @@ export const projectCategories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
+    id: "neelgeru-store",
+    title: "Neel & Geru",
+    category: "MERN Stack",
+    description:
+      "Store for hand block printed textiles from Rajasthan, with PayU payments, GST invoices and made-to-order dispatch dates.",
+    tags: ["MERN", "E-commerce", "Payments"],
+    href: "https://neelgeru-store.onrender.com/",
+  },
+  {
+    id: "linnet-atelier",
+    title: "Linnet Atelier",
+    category: "MERN Stack",
+    description:
+      "Made-to-order personalised jewellery store where customers pick the metal, the stone and the words to engrave.",
+    tags: ["MERN", "E-commerce", "Personalisation"],
+    href: "https://linnet-atelier.vercel.app/",
+  },
+  {
+    id: "selvedge-boutique",
+    title: "Selvedge",
+    category: "MERN Stack",
+    description:
+      "Site for a small clothing boutique: the collection, the story behind each fabric and booking a visit.",
+    tags: ["MERN", "Boutique", "Catalog"],
+    href: "https://selvedge-boutique.vercel.app/",
+  },
+  {
     id: "offshore-company-reg",
     featured: true,
     title: "Offshore Company Reg",
