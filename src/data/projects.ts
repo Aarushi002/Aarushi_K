@@ -30,24 +30,6 @@ export const projects: Project[] = [
     href: "https://neelgeru-store.onrender.com/",
   },
   {
-    id: "linnet-atelier",
-    title: "Linnet Atelier",
-    category: "MERN Stack",
-    description:
-      "Made-to-order personalised jewellery store where customers pick the metal, the stone and the words to engrave.",
-    tags: ["MERN", "E-commerce", "Personalisation"],
-    href: "https://linnet-atelier.vercel.app/",
-  },
-  {
-    id: "selvedge-boutique",
-    title: "Selvedge",
-    category: "MERN Stack",
-    description:
-      "Site for a small clothing boutique: the collection, the story behind each fabric and booking a visit.",
-    tags: ["MERN", "Boutique", "Catalog"],
-    href: "https://selvedge-boutique.vercel.app/",
-  },
-  {
     id: "offshore-company-reg",
     featured: true,
     title: "Offshore Company Reg",
@@ -84,6 +66,24 @@ export const projects: Project[] = [
       "Menu and ordering app for a college cafeteria.",
     tags: ["Ordering", "MERN", "UX"],
     href: "https://cafe-holic-alpha.vercel.app/",
+  },
+  {
+    id: "linnet-atelier",
+    title: "Linnet Atelier",
+    category: "MERN Stack",
+    description:
+      "Made-to-order personalised jewellery store where customers pick the metal, the stone and the words to engrave.",
+    tags: ["MERN", "E-commerce", "Personalisation"],
+    href: "https://linnet-atelier.vercel.app/",
+  },
+  {
+    id: "selvedge-boutique",
+    title: "Selvedge",
+    category: "MERN Stack",
+    description:
+      "Site for a small clothing boutique: the collection, the story behind each fabric and booking a visit.",
+    tags: ["MERN", "Boutique", "Catalog"],
+    href: "https://selvedge-boutique.vercel.app/",
   },
   {
     id: "skillswap-hub",
