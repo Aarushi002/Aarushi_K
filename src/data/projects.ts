@@ -59,6 +59,15 @@ export const projects: Project[] = [
     href: "https://www.gammaflowcapital.com/",
   },
   {
+    id: "linnet-atelier",
+    title: "Linnet Atelier",
+    category: "MERN Stack",
+    description:
+      "Made-to-order personalised jewellery store where customers pick the metal, the stone and the words to engrave.",
+    tags: ["MERN", "E-commerce", "Personalisation"],
+    href: "https://linnet-atelier.vercel.app/",
+  },
+  {
     id: "cafeholic",
     title: "Cafeholic",
     category: "MERN Stack",
@@ -68,13 +77,13 @@ export const projects: Project[] = [
     href: "https://cafe-holic-alpha.vercel.app/",
   },
   {
-    id: "linnet-atelier",
-    title: "Linnet Atelier",
+    id: "snoot-club",
+    title: "Snoot Club",
     category: "MERN Stack",
     description:
-      "Made-to-order personalised jewellery store where customers pick the metal, the stone and the words to engrave.",
-    tags: ["MERN", "E-commerce", "Personalisation"],
-    href: "https://linnet-atelier.vercel.app/",
+      "Site for a dog grooming studio in East Austin, with prices sorted by dog size and online appointment requests.",
+    tags: ["MERN", "Bookings", "Small business"],
+    href: "https://snoot-club-orpin.vercel.app/",
   },
   {
     id: "skillswap-hub",
