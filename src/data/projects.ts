@@ -30,6 +30,15 @@ export const projects: Project[] = [
     href: "https://neelgeru-store.onrender.com/",
   },
   {
+    id: "hotel-solenne",
+    title: "Hotel Solenne",
+    category: "MERN Stack",
+    description:
+      "Luxury hotel site built around a real-time 3D model: walk the suites and lounges, switch between day and night, then request a stay.",
+    tags: ["React", "Three.js", "3D"],
+    href: "https://aarushi002.github.io/hotel-solenne-3d/",
+  },
+  {
     id: "offshore-company-reg",
     featured: true,
     title: "Offshore Company Reg",
